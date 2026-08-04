@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QuantumGuard | Results Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="tailwind-config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&amp;family=Space+Grotesk:wght@500&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="shared.css" rel="stylesheet"/>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<!-- Tailwind config loaded from shared tailwind-config.js -->
+<style>
+        body { background-color: #041329; color: #d6e3ff; font-family: 'Inter', sans-serif; }
+        .glass-panel { background: rgba(39, 53, 76, 0.6); backdrop-filter: blur(20px); border: 1px solid rgba(60, 73, 78, 0.15); }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<!-- TopNavBar Standardized -->
+<nav class="fixed top-0 w-full z-50 bg-[#041329]/80 backdrop-blur-xl border-b border-[#3C494E]/15 shadow-[0_8px_32px_0_rgba(0,212,255,0.08)] flex justify-between items-center px-4 md:px-8 h-20">
+    <div class="flex items-center gap-8">
+        <a href="index.html" class="text-2xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-[#A8E8FF] to-[#00D4FF] font-headline flex items-center gap-2">
+            <span class="material-symbols-outlined text-[#00D4FF] hidden sm:block" style="font-variation-settings: 'FILL' 1;">security</span>
+            QuantumGuard
+        </a>
+        <div class="hidden lg:flex gap-6 items-center font-['Inter'] tracking-tight font-medium text-sm">
+            <a class="text-[#D6E3FF]/70 hover:text-[#00D4FF] transition-colors duration-300" href="index.html">Home</a>
+            <a class="text-[#D6E3FF]/70 hover:text-[#00D4FF] transition-colors duration-300" href="quick-assessment.html">Assessment</a>
+            <a class="text-[#00D4FF] border-b-2 border-[#00D4FF] pb-1 font-bold transition-colors duration-300" href="results.html">Results</a>
+            <a class="text-[#D6E3FF]/70 hover:text-[#00D4FF] transition-colors duration-300" href="compliance.html">Compliance</a>
+            <a class="text-[#D6E3FF]/70 hover:text-[#00D4FF] transition-colors duration-300" href="tools.html">Tools</a>
+            <a class="text-[#D6E3FF]/70 hover:text-[#00D4FF] transition-colors duration-300" href="leaderboard.html">Leaderboard</a>
+            <a class="text-[#D6E3FF]/70 hover:text-[#00D4FF] transition-colors duration-300" href="docs.html">Docs</a>
+            <a class="text-[#D6E3FF]/70 hover:text-[#00D4FF] transition-colors duration-300" href="about.html">About</a>
+        </div>
+    </div>
+    <div class="flex items-center gap-4">
+        <button class="hidden sm:block p-2 rounded-full hover:bg-[#27354C]/50 transition-all"><span class="material-symbols-outlined text-[#00D4FF]">notifications</span></button>
+        <button class="hidden sm:block p-2 rounded-full hover:bg-[#27354C]/50 transition-all"><span class="material-symbols-outlined text-[#00D4FF]">account_circle</span></button>
+        <button id="mobileMenuBtn" class="lg:hidden p-2 hover:bg-[#27354C]/50 rounded-lg transition-all" aria-label="Open menu">
+            <span class="material-symbols-outlined text-[#D6E3FF]">menu</span>
+        </button>
+    </div>
+</nav>
+<!-- Mobile Menu Overlay -->
+<div id="mobileOverlay" class="mobile-menu-overlay hidden fixed inset-0 bg-[#041329]/80 backdrop-blur-sm z-[51]"></div>
+<div id="mobileDrawer" class="mobile-menu-drawer fixed top-0 right-0 h-full w-64 bg-surface-container shadow-2xl z-[52] transform translate-x-full transition-transform duration-300 p-6 flex flex-col gap-4">
+    <div class="flex justify-between items-center mb-4">
+        <span class="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#A8E8FF] to-[#00D4FF]">Menu</span>
+        <button id="mobileCloseBtn" class="p-2 hover:bg-[#27354C]/50 rounded-lg"><span class="material-symbols-outlined text-[#D6E3FF]">close</span></button>
+    </div>
+    <a href="index.html" class="flex items-center gap-3 text-[#D6E3FF] hover:text-[#00D4FF] py-2"><span class="material-symbols-outlined">home</span> Home</a>
+    <a href="quick-assessment.html" class="flex items-center gap-3 text-[#D6E3FF] hover:text-[#00D4FF] py-2"><span class="material-symbols-outlined">quiz</span> Assessment</a>
+    <a href="results.html" class="flex items-center gap-3 text-[#D6E3FF] hover:text-[#00D4FF] py-2"><span class="material-symbols-outlined">assessment</span> Results</a>
+    <a href="compliance.html" class="flex items-center gap-3 text-[#D6E3FF] hover:text-[#00D4FF] py-2"><span class="material-symbols-outlined">verified</span> Compliance</a>
+    <a href="tools.html" class="flex items-center gap-3 text-[#D6E3FF] hover:text-[#00D4FF] py-2"><span class="material-symbols-outlined">build</span> Tools</a>
+    <a href="leaderboard.html" class="flex items-center gap-3 text-[#D6E3FF] hover:text-[#00D4FF] py-2"><span class="material-symbols-outlined">leaderboard</span> Leaderboard</a>
+    <a href="docs.html" class="flex items-center gap-3 text-[#D6E3FF] hover:text-[#00D4FF] py-2"><span class="material-symbols-outlined">description</span> Docs</a>
+    <a href="about.html" class="flex items-center gap-3 text-[#D6E3FF] hover:text-[#00D4FF] py-2"><span class="material-symbols-outlined">info</span> About</a>
+</div>
+<main class="pt-28 pb-20 px-8 max-w-7xl mx-auto space-y-8">
+<!-- Hero Section: Overall Score -->
+<header class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-7 space-y-4">
+<div class="flex items-center gap-3">
+<span class="bg-primary-container text-on-primary-container px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase font-label">Security Posture 2026</span>
+<span id="maturityBadge" class="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase font-label">—</span>
+</div>
+<h1 class="text-5xl font-black tracking-tight font-headline">Assessment <span class="text-primary">Results</span></h1>
+<p id="overallDesc" class="text-on-surface-variant max-w-2xl leading-relaxed">Complete the assessment to see your results here.</p>
+<div class="flex gap-4 pt-2">
+<a href="quick-assessment.html" id="retakeBtn" class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-6 py-3 rounded-lg font-bold flex items-center gap-2 hover:shadow-[0_0_20px_rgba(0,212,255,0.4)] transition-all">
+<span class="material-symbols-outlined">replay</span> Retake Assessment
+</a>
+<a href="compliance.html" class="glass-panel text-on-surface px-6 py-3 rounded-lg font-bold flex items-center gap-2 hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined">verified_user</span> Compliance Map
+</a>
+<button onclick="exportResults()" class="glass-panel text-on-surface px-6 py-3 rounded-lg font-bold flex items-center gap-2 hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined">download</span> Export Report (JSON)
+</button>
+</div>
+</div>
+<div class="lg:col-span-5 relative flex flex-col items-center justify-center py-12">
+<div class="absolute inset-0 bg-secondary-container/20 rounded-full blur-[80px]"></div>
+<div class="relative z-10 flex flex-col items-center">
+<div id="overallScore" class="text-[8rem] font-black font-['JetBrains_Mono'] leading-none text-transparent bg-clip-text bg-gradient-to-b from-primary to-primary-container">—</div>
+<div class="font-label tracking-[0.2em] text-sm uppercase text-on-surface-variant -mt-4">Overall Score (1.0 - 4.0)</div>
+<div class="flex gap-3 mt-4 flex-wrap justify-center">
+<span id="confidenceBadge" class="text-[10px] font-mono font-bold px-3 py-1 rounded-full border opacity-80">—</span>
+<span id="moscaBadge" class="text-[10px] font-mono font-bold px-3 py-1 rounded-full border opacity-80">—</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Dimension Score Cards -->
+<section id="dimCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Filled by JS -->
+</section>
+<!-- Main Analytics Bento Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Scan Explanation Panel -->
+<div class="lg:col-span-12 bg-surface-container-low rounded-2xl p-8">
+  <div class="flex justify-between items-start mb-6">
+    <div>
+      <h4 class="text-xl font-bold font-headline">Scan Explanation</h4>
+      <p class="text-sm text-on-surface-variant">Why this score came back, where the weakness came from, and how to resolve it.</p>
+    </div>
+    <div id="scanSummaryBadge" class="px-4 py-2 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">Ready</div>
+  </div>
+  <div id="scanExplanationContent" class="space-y-4">
+    <div class="rounded-xl border border-primary/20 bg-primary/10 p-4 text-sm text-on-surface-variant">Loading scan explanation…</div>
+  </div>
+</div>
+<!-- Practice Breakdown -->
+<div class="lg:col-span-8 bg-surface-container-low rounded-2xl p-8 relative overflow-hidden">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h4 class="text-xl font-bold font-headline">Practice-Level Breakdown</h4>
+<p class="text-sm text-on-surface-variant">Scores across all 12 practices (3 per dimension)</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 text-xs font-label"><span class="w-3 h-3 bg-primary rounded-sm"></span> Your Score</div>
+<div class="flex items-center gap-2 text-xs font-label"><span class="w-3 h-3 bg-outline-variant rounded-sm"></span> Benchmark</div>
+</div>
+</div>
+<div id="practiceBreakdown" class="space-y-4">
+<!-- Filled by JS -->
+</div>
+</div>
+<!-- Maturity Distribution Donut -->
+<div class="lg:col-span-4 bg-surface-container-low rounded-2xl p-8 flex flex-col items-center justify-between">
+<h4 class="text-xl font-bold font-headline self-start">Maturity Spread</h4>
+<div class="relative w-48 h-48 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="none" r="16" stroke="#27354C" stroke-width="3"></circle>
+<circle id="donutRing1" cx="18" cy="18" fill="none" r="16" stroke="#00D4FF" stroke-dasharray="0, 100" stroke-linecap="round" stroke-width="3"></circle>
+<circle id="donutRing2" cx="18" cy="18" fill="none" r="16" stroke="#D2BBFF" stroke-dasharray="0, 100" stroke-dashoffset="0" stroke-linecap="round" stroke-width="3"></circle>
+<circle id="donutRing3" cx="18" cy="18" fill="none" r="16" stroke="#FF8A65" stroke-dasharray="0, 100" stroke-dashoffset="0" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span id="donutPct" class="text-3xl font-black font-['JetBrains_Mono']">—</span>
+<span id="donutLabel" class="text-[10px] font-label text-on-surface-variant uppercase">Completion</span>
+</div>
+</div>
+<div id="maturityList" class="w-full space-y-3 mt-8">
+<!-- Filled by JS -->
+</div>
+</div>
+<!-- Practice Heatmap -->
+<div class="lg:col-span-12 bg-surface-container-low rounded-2xl p-8">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h4 class="text-xl font-bold font-headline">Practice Heatmap</h4>
+<p class="text-sm text-on-surface-variant">Score intensity across all 12 practices</p>
+</div>
+<div class="flex items-center gap-2 text-xs font-mono">
+<span>Basic</span>
+<div class="flex h-3 w-32 rounded-full overflow-hidden">
+<div class="flex-1 bg-[#FF5252]/30"></div>
+<div class="flex-1 bg-[#FFB74D]/50"></div>
+<div class="flex-1 bg-[#4FC3F7]/60"></div>
+<div class="flex-1 bg-[#81C784]"></div>
+</div>
+<span>Optimizing</span>
+</div>
+</div>
+<div id="heatmapGrid" class="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-2">
+<!-- Filled by JS -->
+</div>
+</div>
+<!-- Strengths & Improvements -->
+<div class="lg:col-span-6 space-y-4">
+<div class="bg-surface-container-low rounded-2xl p-6 border-t-2 border-primary">
+<h4 class="text-lg font-bold font-headline flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">verified</span> Major Strengths
+</h4>
+<ul id="strengthsList" class="space-y-4">
+<!-- Filled by JS -->
+</ul>
+</div>
+</div>
+<div class="lg:col-span-6 space-y-4">
+<div class="bg-surface-container-low rounded-2xl p-6 border-t-2 border-secondary">
+<h4 class="text-lg font-bold font-headline flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary">trending_up</span> Priority Improvements
+</h4>
+<ul id="improvementsList" class="space-y-4">
+<!-- Filled by JS -->
+</ul>
+</div>
+</div>
+<!-- Vulnerability Details & Remediation -->
+<div class="lg:col-span-12 grid grid-cols-1 xl:grid-cols-2 gap-8">
+  <div class="bg-surface-container-low rounded-2xl p-8">
+    <h4 class="text-xl font-bold font-headline mb-4">Vulnerability Details</h4>
+    <div id="vulnerabilityDetails" class="space-y-4"></div>
+  </div>
+  <div class="bg-surface-container-low rounded-2xl p-8">
+    <h4 class="text-xl font-bold font-headline mb-4">Remediation Snippets</h4>
+    <div id="remediationPanel" class="space-y-4"></div>
+  </div>
+</div>
+
+<!-- Subdomain Variance -->
+<div class="lg:col-span-12 bg-surface-container-low rounded-2xl p-8">
+  <h4 class="text-xl font-bold font-headline mb-4">Subdomain Variance</h4>
+  <div id="variancePanel" class="space-y-4"></div>
+</div>
+
+<!-- Compliance Summary -->
+<div class="lg:col-span-12">
+<h4 class="text-xl font-bold font-headline mb-6">Compliance Coverage</h4>
+<div id="complianceCards" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Filled by JS -->
+</div>
+</div>
+
+<!-- Dimension Radar Chart & Mosca Timeline Row -->
+<div class="lg:col-span-6 bg-surface-container-low rounded-2xl p-8">
+<div class="flex justify-between items-center mb-4">
+<div>
+<h4 class="text-xl font-bold font-headline">Dimension Radar</h4>
+<p class="text-sm text-on-surface-variant">Visual comparison across 4 dimensions</p>
+</div>
+<div class="flex items-center gap-3 text-[10px] font-label">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#00D4FF]"></span> Your Score</span>
+<span class="flex items-center gap-1"><span class="w-2 h-0.5 bg-[#D2BBFF] opacity-50"></span> Benchmark</span>
+</div>
+</div>
+<div id="radarChart" class="w-full max-w-[320px] mx-auto aspect-square"></div>
+</div>
+
+<!-- Mosca's Inequality Timeline -->
+<div class="lg:col-span-6 bg-surface-container-low rounded-2xl p-8">
+<div class="mb-6">
+<h4 class="text-xl font-bold font-headline flex items-center gap-2">
+<span class="material-symbols-outlined text-error">warning</span>
+Mosca's Inequality
+</h4>
+<p class="text-sm text-on-surface-variant">Quantum threat timeline analysis (X + Y &gt; Z = at risk)</p>
+</div>
+<div id="moscaTimeline" class="space-y-6">
+<!-- Filled by JS -->
+</div>
+</div>
+
+<!-- Risk-Adjusted Score & Confidence Panel -->
+<div class="lg:col-span-12 bg-surface-container-low rounded-2xl p-8">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="text-center" id="riskPanel">
+<!-- Filled by JS -->
+</div>
+<div class="text-center" id="confidencePanel">
+<!-- Filled by JS -->
+</div>
+<div class="text-center" id="metadataPanel">
+<!-- Filled by JS -->
+</div>
+</div>
+</div>
+
+<!-- Export Toolbar -->
+<div class="lg:col-span-12 flex flex-wrap justify-center gap-4 py-4">
+<button id="exportPdfBtn" class="btn-secondary flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold">
+<span class="material-symbols-outlined text-lg">picture_as_pdf</span>
+Export PDF Report
+</button>
+<button id="exportJsonBtn" class="btn-secondary flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold">
+<span class="material-symbols-outlined text-lg">data_object</span>
+Export JSON Data
+</button>
+<a href="compliance.html" class="btn-secondary flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold">
+<span class="material-symbols-outlined text-lg">policy</span>
+View Full Compliance
+</a>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-[#0D1C32] border-t border-[#3C494E]/15 flex flex-col md:flex-row justify-between items-center px-12">
+<p class="font-['JetBrains_Mono'] text-xs tracking-widest uppercase text-[#D6E3FF]/50">© 2026 PSB Hackathon — QuantumGuard by IravoVoid</p>
+<div class="flex gap-8 mt-6 md:mt-0 font-['JetBrains_Mono'] text-xs tracking-widest uppercase">
+<a class="text-[#D6E3FF]/40 hover:text-[#A8E8FF] transition-colors" href="#">Privacy Policy</a>
+<a class="text-[#D6E3FF]/40 hover:text-[#A8E8FF] transition-colors" href="#">Terms of Service</a>
+<a class="text-[#D6E3FF]/40 hover:text-[#A8E8FF] transition-colors" href="#">Security Disclosure</a>
+</div>
+</footer>
+
+<script>
+(function() {
+  // Determine source & get answers
+  const params = new URLSearchParams(window.location.search);
+  const source = params.get('source') || 'quick';
+  const answers = Engine.getAnswers(source);
+  const questions = source === 'quick' ? QG.QUICK_QUESTIONS : QG.QUESTIONS;
+  const profile = Engine.getOrgProfile();
+
+  const dimIcons = { CVI: 'verified_user', SGRM: 'shield_with_heart', DPE: 'data_thresholding', ITR: 'bolt' };
+  const dimColors = { CVI: '#00D4FF', SGRM: '#D2BBFF', DPE: '#FFD9A1', ITR: '#FF8A65' };
+
+  // Check if any answers exist
+  const hasAnswers = Object.keys(answers).length > 0;
+  if (!hasAnswers) {
+    document.getElementById('overallScore').textContent = '—';
+    document.getElementById('overallDesc').textContent = 'No assessment data found. Complete an assessment to see your results.';
+    document.getElementById('retakeBtn').innerHTML = '<span class="material-symbols-outlined">play_arrow</span> Start Assessment';
+    return;
+  }
+
+  // Calculate scores
+  const breakdown = Engine.getFullScoreBreakdown(answers, questions);
+  const maturity = breakdown.maturityLevel;
+  const benchmark = Engine.getNearestBenchmark(profile);
+
+  const scanSummary = window.__lastScanData || null;
+  const breakdownData = scanSummary?.score_breakdown || null;
+
+  if (breakdownData) {
+    const explanationEl = document.getElementById('scanExplanationContent');
+    const badgeEl = document.getElementById('scanSummaryBadge');
+    if (explanationEl) {
+      const categoryRows = (breakdownData.categories || []).map(cat => `
+        <div class="rounded-xl border border-surface-container-highest/60 bg-surface-container-highest/20 p-4">
+          <div class="flex justify-between items-center mb-2">
+            <div class="font-semibold">${cat.name}</div>
+            <div class="font-mono text-sm text-primary">-${cat.penalty}/${cat.cap}</div>
+          </div>
+          <div class="text-sm text-on-surface-variant">${cat.reason}</div>
+        </div>`).join('');
+      explanationEl.innerHTML = `
+        <div class="rounded-xl border border-primary/20 bg-primary/10 p-4 text-sm text-on-surface-variant">
+          <div class="font-semibold text-primary mb-2">${breakdownData.explanation}</div>
+          <div class="text-xs uppercase tracking-[0.25em] mb-3">Formula: ${breakdownData.normalized_formula}</div>
+          <div class="text-sm">Asset criticality multiplier: ${breakdownData.asset_criticality_multiplier.toFixed(1)} — ${breakdownData.asset_criticality_note}</div>
+        </div>
+        <div class="grid gap-3 md:grid-cols-2">${categoryRows}</div>`;
+    }
+    if (badgeEl) {
+      badgeEl.textContent = breakdownData.summary;
+    }
+  }
+
+  const vulnerabilityFindings = scanSummary?.vulnerability_findings || [];
+  const remediationPanel = document.getElementById('remediationPanel');
+  const vulnerabilityDetails = document.getElementById('vulnerabilityDetails');
+  if (vulnerabilityDetails) {
+    vulnerabilityDetails.innerHTML = vulnerabilityFindings.length > 0
+      ? vulnerabilityFindings.map(item => `
+          <div class="rounded-xl border border-surface-container-highest/60 bg-surface-container-highest/20 p-4">
+            <div class="flex justify-between items-start gap-3 mb-2">
+              <div class="font-semibold">${item.title}</div>
+              <span class="px-2 py-1 rounded-full bg-warning/20 text-warning text-[10px] uppercase tracking-wide">${item.severity}</span>
+            </div>
+            <p class="text-sm text-on-surface-variant mb-3">${item.description}</p>
+            <div class="text-xs text-on-surface-variant/80 space-y-1">
+              <div><span class="font-semibold text-primary">Origin:</span> ${item.origin?.target || 'unknown'}</div>
+              <div><span class="font-semibold text-primary">Misconfiguration:</span> ${item.origin?.misconfiguration || 'No detail captured'}</div>
+              <div><span class="font-semibold text-primary">Certificate:</span> ${item.origin?.certificate_details || 'No certificate detail captured'}</div>
+            </div>
+          </div>`).join('')
+      : '<div class="rounded-xl border border-surface-container-highest/60 bg-surface-container-highest/20 p-4 text-sm text-on-surface-variant">No vulnerability details were captured for this scan.</div>';
+  }
+  if (remediationPanel) {
+    remediationPanel.innerHTML = vulnerabilityFindings.length > 0
+      ? vulnerabilityFindings.map(item => `
+          <div class="rounded-xl border border-secondary/20 bg-secondary/10 p-4">
+            <div class="font-semibold mb-2">${item.title}</div>
+            <p class="text-sm text-on-surface-variant mb-3">${item.remediation?.summary || 'Follow the configuration guidance below.'}</p>
+            <div class="space-y-2 text-sm">
+              ${(item.remediation?.config_snippets || []).map(snippet => `<pre class="whitespace-pre-wrap rounded-lg bg-[#041329] p-3 text-[11px] text-[#A8E8FF]">${snippet}</pre>`).join('')}
+            </div>
+            <div class="mt-3 flex flex-wrap gap-2">
+              ${(item.remediation?.cli_commands || []).map(cmd => `<code class="rounded-full bg-[#041329]/80 px-3 py-1 text-[11px] text-[#A8E8FF]">${cmd}</code>`).join('')}
+            </div>
+          </div>`).join('')
+      : '<div class="rounded-xl border border-surface-container-highest/60 bg-surface-container-highest/20 p-4 text-sm text-on-surface-variant">Remediation guidance will appear here once scan findings are available.</div>';
+  }
+
+  const variancePanel = document.getElementById('variancePanel');
+  const varianceData = scanSummary?.subdomain_variance || null;
+  if (variancePanel) {
+    variancePanel.innerHTML = varianceData
+      ? `
+        <div class="rounded-xl border ${varianceData.warning ? 'border-warning/40 bg-warning/10' : 'border-primary/20 bg-primary/10'} p-4">
+          <div class="flex justify-between items-center mb-2">
+            <div class="font-semibold">${varianceData.warning ? 'Warning: High Variance Detected' : 'Subdomain posture is consistent'}</div>
+            <div class="font-mono text-sm">Avg ${varianceData.domain_average}/100 • Lowest ${varianceData.lowest_baseline}/100</div>
+          </div>
+          <p class="text-sm text-on-surface-variant">${varianceData.explanation}</p>
+          <p class="text-sm text-on-surface-variant mt-2">A chain is only as strong as its weakest link. The lowest subdomain score defines the organization’s effective security posture.</p>
+        </div>`
+      : '<div class="rounded-xl border border-surface-container-highest/60 bg-surface-container-highest/20 p-4 text-sm text-on-surface-variant">Subdomain variance data will appear once a multi-subdomain scan is available.</div>';
+  }
+
+  // ── Hero ──
+  // BUG-004 FIX: Display BOTH raw and risk-adjusted scores
+  const riskAdj = breakdown.riskAdjusted;
+  const confidence = breakdown.confidence;
+  const mosca = breakdown.moscaTimeline;
+
+  document.getElementById('overallScore').textContent = breakdown.overall.toFixed(1);
+  document.getElementById('maturityBadge').textContent = maturity.name;
+  document.getElementById('maturityBadge').style.background = maturity.color;
+  document.getElementById('maturityBadge').style.color = '#041329';
+
+  // Risk-adjusted annotation
+  if (riskAdj && riskAdj.riskMultiplier > 1.0) {
+    document.getElementById('overallDesc').textContent =
+      `Risk-Adjusted: ${riskAdj.adjustedScore.toFixed(1)}/4.0 (×${riskAdj.dampingFactor.toFixed(2)} multiplier) — ` +
+      Engine.getRecommendation(riskAdj.adjustedScore, 'overall');
+  } else {
+    document.getElementById('overallDesc').textContent = Engine.getRecommendation(breakdown.overall, 'overall');
+  }
+
+  // Confidence badge
+  const confEl = document.getElementById('confidenceBadge');
+  if (confEl && confidence) {
+    const confColors = { HIGH: '#10B981', MEDIUM: '#F59E0B', LOW: '#F43F5E', INSUFFICIENT: '#666' };
+    confEl.textContent = `${confidence.level} CONFIDENCE (±${confidence.errorMargin.toFixed(1)})`;
+    confEl.style.color = confColors[confidence.level] || '#bbc9cf';
+    confEl.style.borderColor = (confColors[confidence.level] || '#bbc9cf') + '33';
+    confEl.style.background = (confColors[confidence.level] || '#bbc9cf') + '15';
+  }
+
+  // Mosca's urgency badge
+  const moscaEl = document.getElementById('moscaBadge');
+  if (moscaEl && mosca) {
+    const urgColors = { CRITICAL: '#F43F5E', HIGH: '#F59E0B', MODERATE: '#3B82F6', LOW: '#10B981' };
+    moscaEl.textContent = `QUANTUM THREAT: ${mosca.primaryUrgency}`;
+    moscaEl.style.color = urgColors[mosca.primaryUrgency] || '#bbc9cf';
+    moscaEl.style.borderColor = (urgColors[mosca.primaryUrgency] || '#bbc9cf') + '33';
+    moscaEl.style.background = (urgColors[mosca.primaryUrgency] || '#bbc9cf') + '15';
+  }
+
+  // ── Dimension Cards ──
+  const dimCardsEl = document.getElementById('dimCards');
+  dimCardsEl.innerHTML = '';
+  QG.DIMENSIONS.forEach(dim => {
+    const d = breakdown.dimensions[dim.id];
+    const pct = Math.round((d.score / 4) * 100);
+    const dimMaturity = Engine.getMaturityLevel(d.score);
+    dimCardsEl.innerHTML += `
+      <div class="bg-surface-container-low p-6 rounded-xl border-l-4 hover:bg-surface-container-high transition-colors group" style="border-color: ${dim.color}">
+        <div class="flex justify-between items-start mb-4">
+          <span class="material-symbols-outlined text-3xl" style="color: ${dim.color}">${dimIcons[dim.id]}</span>
+          <span class="font-['JetBrains_Mono'] text-2xl font-bold">${d.score.toFixed(1)}</span>
+        </div>
+        <h3 class="font-headline font-bold text-lg mb-1">${dim.id}</h3>
+        <p class="text-xs text-on-surface-variant uppercase tracking-wider mb-4 font-label">${dim.name}</p>
+        <div class="h-1.5 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-700" style="width: ${pct}%; background: ${dim.color}"></div>
+        </div>
+        <div class="flex justify-between mt-2 text-[10px] font-mono text-on-surface-variant/60">
+          <span>MATURITY: ${dimMaturity.name}</span>
+          <span>${pct}%</span>
+        </div>
+      </div>`;
+  });
+
+  // ── Practice Breakdown Bars ──
+  const practiceEl = document.getElementById('practiceBreakdown');
+  practiceEl.innerHTML = '';
+  QG.PRACTICES.forEach(p => {
+    const dim = QG.DIMENSIONS.find(d => d.id === p.dimension);
+    const score = breakdown.dimensions[p.dimension].practices[p.id].score;
+    const pct = Math.round((score / 4) * 100);
+    const benchPct = benchmark ? Math.round((benchmark[p.dimension] / 4) * 100) : 0;
+    practiceEl.innerHTML += `
+      <div class="space-y-2">
+        <div class="flex justify-between text-xs font-label uppercase">
+          <span>${p.name}</span>
+          <span style="color: ${dim.color}">${score.toFixed(1)}</span>
+        </div>
+        <div class="flex gap-1 h-6 relative">
+          <div class="rounded-l-sm transition-all duration-700" style="width: ${pct}%; background: ${dim.color}"></div>
+          <div class="bg-surface-container-highest flex-1 rounded-r-sm"></div>
+          ${benchmark ? `<div class="absolute top-0 h-full w-0.5 bg-outline-variant/60" style="left: ${benchPct}%" title="Benchmark: ${benchmark[p.dimension]}"></div>` : ''}
+        </div>
+      </div>`;
+  });
+
+  // ── Maturity Spread Donut ──
+  // BUG-001 FIX: Correctly map all 4 score levels and guarantee segments sum to 100%.
+  const progress = Engine.getProgress(answers, questions);
+  document.getElementById('donutPct').textContent = progress.percent + '%';
+  document.getElementById('donutLabel').textContent = progress.answered + '/' + progress.total + ' answered';
+
+  // Count answers per maturity level (scores 1-4 map to 4 buckets)
+  const levelCounts = { Basic: 0, Developing: 0, Established: 0, Advanced: 0 };
+  Object.values(answers).forEach(score => {
+    if (score === 1) levelCounts.Basic++;
+    else if (score === 2) levelCounts.Developing++;
+    else if (score === 3) levelCounts.Established++;
+    else if (score >= 4) levelCounts.Advanced++;
+  });
+  const total = Object.values(levelCounts).reduce((s, v) => s + v, 0) || 1;
+
+  // Use floor + remainder distribution to guarantee exactly 100%
+  const rawPcts = {
+    Advanced:    (levelCounts.Advanced / total) * 100,
+    Established: (levelCounts.Established / total) * 100,
+    Developing:  (levelCounts.Developing / total) * 100,
+    Basic:       (levelCounts.Basic / total) * 100,
+  };
+  const flooredPcts = {};
+  let flooredSum = 0;
+  for (const key in rawPcts) {
+    flooredPcts[key] = Math.floor(rawPcts[key]);
+    flooredSum += flooredPcts[key];
+  }
+  // Distribute remainder to entries with largest fractional parts
+  let remainder = 100 - flooredSum;
+  const sortedKeys = Object.keys(rawPcts).sort((a, b) => (rawPcts[b] % 1) - (rawPcts[a] % 1));
+  for (const key of sortedKeys) {
+    if (remainder <= 0) break;
+    if (rawPcts[key] > 0) { flooredPcts[key]++; remainder--; }
+  }
+
+  const advPct = flooredPcts.Advanced;
+  const estPct = flooredPcts.Established;
+  const devPct = flooredPcts.Developing;
+  const basicPct = flooredPcts.Basic;
+
+  // Render donut: 3 visible rings for 4 segments (Advanced+Established combined in ring1, Developing, Basic)
+  const topPct = advPct + estPct;
+  document.getElementById('donutRing1').setAttribute('stroke-dasharray', `${topPct}, 100`);
+  document.getElementById('donutRing2').setAttribute('stroke-dasharray', `${devPct}, 100`);
+  document.getElementById('donutRing2').setAttribute('stroke-dashoffset', `-${topPct}`);
+  document.getElementById('donutRing3').setAttribute('stroke-dasharray', `${basicPct}, 100`);
+  document.getElementById('donutRing3').setAttribute('stroke-dashoffset', `-${topPct + devPct}`);
+
+  const matList = document.getElementById('maturityList');
+  matList.innerHTML = `
+    <div class="flex items-center justify-between text-sm"><div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-[#81C784]"></div> Advanced (4.0)</div><span class="font-mono">${advPct}%</span></div>
+    <div class="flex items-center justify-between text-sm"><div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-[#00D4FF]"></div> Established (3.0)</div><span class="font-mono">${estPct}%</span></div>
+    <div class="flex items-center justify-between text-sm"><div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-[#D2BBFF]"></div> Developing (2.0)</div><span class="font-mono">${devPct}%</span></div>
+    <div class="flex items-center justify-between text-sm"><div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-[#FF8A65]"></div> Basic (1.0)</div><span class="font-mono">${basicPct}%</span></div>`;
+
+  // ── Practice Heatmap ──
+  const heatEl = document.getElementById('heatmapGrid');
+  heatEl.innerHTML = '';
+  QG.PRACTICES.forEach(p => {
+    const score = breakdown.dimensions[p.dimension].practices[p.id].score;
+    const dim = QG.DIMENSIONS.find(d => d.id === p.dimension);
+    const alpha = score <= 0 ? 0.1 : score <= 1.5 ? 0.25 : score <= 2.5 ? 0.5 : score <= 3.5 ? 0.75 : 1.0;
+    heatEl.innerHTML += `
+      <div class="aspect-square rounded-lg flex items-center justify-center group hover:scale-105 transition-all cursor-help relative" style="background: ${dim.color}; opacity: ${alpha}">
+        <div class="hidden group-hover:block absolute -top-14 left-1/2 -translate-x-1/2 bg-surface-container-highest text-[10px] px-3 py-2 rounded whitespace-nowrap z-20 border border-outline-variant/20">
+          ${p.name}<br><strong>${score.toFixed(1)}</strong>
+        </div>
+        <span class="text-[10px] font-mono font-bold" style="color: ${dim.color}">${p.id}</span>
+      </div>`;
+  });
+
+  // ── Strengths & Improvements ──
+  const sorted = QG.PRACTICES.map(p => ({
+    ...p,
+    score: breakdown.dimensions[p.dimension].practices[p.id].score,
+    dimColor: QG.DIMENSIONS.find(d => d.id === p.dimension).color
+  })).sort((a, b) => b.score - a.score);
+
+  const strengthsEl = document.getElementById('strengthsList');
+  strengthsEl.innerHTML = '';
+  sorted.slice(0, 3).forEach(p => {
+    strengthsEl.innerHTML += `
+      <li class="flex gap-4 items-start">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background: ${p.dimColor}15">
+          <span class="material-symbols-outlined text-sm" style="color: ${p.dimColor}">check</span>
+        </div>
+        <div>
+          <h5 class="text-sm font-bold">${p.name} <span class="text-xs font-mono" style="color: ${p.dimColor}">(${p.score.toFixed(1)})</span></h5>
+          <p class="text-xs text-on-surface-variant">${Engine.getRecommendation(p.score, p.dimension)}</p>
+        </div>
+      </li>`;
+  });
+
+  const improvEl = document.getElementById('improvementsList');
+  improvEl.innerHTML = '';
+  sorted.slice(-3).reverse().forEach(p => {
+    improvEl.innerHTML += `
+      <li class="flex gap-4 items-start">
+        <div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-secondary text-sm">priority_high</span>
+        </div>
+        <div>
+          <h5 class="text-sm font-bold">${p.name} <span class="text-xs font-mono text-secondary">(${p.score.toFixed(1)})</span></h5>
+          <p class="text-xs text-on-surface-variant">${Engine.getRecommendation(p.score, p.dimension)}</p>
+        </div>
+      </li>`;
+  });
+
+  // ── Compliance Coverage (per-framework using mapped practices) ──
+  const compEl = document.getElementById('complianceCards');
+  compEl.innerHTML = '';
+  QG.COMPLIANCE_FRAMEWORKS.forEach(fw => {
+    // Calculate coverage based on practices mapped to this framework
+    const mappedPractices = fw.mappedPractices || [];
+    let coverage = 0;
+    if (mappedPractices.length > 0) {
+      const practiceScores = mappedPractices.map(pid => {
+        const pd = breakdown.dimensions;
+        for (const dimId in pd) {
+          if (pd[dimId].practices[pid]) return pd[dimId].practices[pid].score;
+        }
+        return 0;
+      }).filter(s => s > 0);
+      if (practiceScores.length > 0) {
+        const avgScore = practiceScores.reduce((s, v) => s + v, 0) / practiceScores.length;
+        coverage = Math.round((avgScore / 4) * 100);
+      }
+    } else {
+      // Fallback: use overall score
+      coverage = Math.round((breakdown.overall / 4) * 100);
+    }
+    const color = coverage >= 80 ? '#00D4FF' : coverage >= 50 ? '#D2BBFF' : '#bbc9cf';
+    compEl.innerHTML += `
+      <div class="bg-surface-container-low p-4 rounded-xl flex flex-col items-center text-center">
+        <span class="text-xs font-label uppercase text-on-surface-variant mb-2">${fw.name}</span>
+        <span class="text-lg font-black font-['JetBrains_Mono']" style="color: ${color}">${coverage}%</span>
+        <span class="text-[9px] text-on-surface-variant/50 mt-1">${fw.fullName}</span>
+      </div>`;
+  });
+
+  // ── Radar Chart ──
+  const radarEl = document.getElementById('radarChart');
+  if (radarEl && typeof QGUtils !== 'undefined' && QGUtils.radarChart) {
+    const dimLabels = QG.DIMENSIONS.map(d => d.id);
+    const dimValues = QG.DIMENSIONS.map(d => breakdown.dimensions[d.id].score);
+    const bmValues = benchmark ? QG.DIMENSIONS.map(d => benchmark[d.id] || 2.5) : null;
+    QGUtils.radarChart.render(radarEl, {
+      labels: dimLabels,
+      values: dimValues,
+      maxValue: 4
+    }, {
+      size: 320,
+      color: '#00D4FF',
+      bgColor: 'rgba(0,212,255,0.1)',
+      benchmark: bmValues
+    });
+  }
+
+  // ── Mosca's Inequality Timeline ──
+  const moscaTL = document.getElementById('moscaTimeline');
+  // mosca already declared above (line 270)
+  if (moscaTL && mosca) {
+    const urgColors = { CRITICAL: '#F43F5E', HIGH: '#F59E0B', MODERATE: '#3B82F6', LOW: '#10B981' };
+    let html = `
+      <div class="grid grid-cols-3 gap-4 mb-6">
+        <div class="bg-surface-container-highest/50 p-4 rounded-xl text-center">
+          <span class="font-['JetBrains_Mono'] text-2xl font-black text-primary">${mosca.X_shelfLife}</span>
+          <div class="text-[10px] font-label text-on-surface-variant uppercase mt-1">X: Data Shelf-Life (yrs)</div>
+        </div>
+        <div class="bg-surface-container-highest/50 p-4 rounded-xl text-center">
+          <span class="font-['JetBrains_Mono'] text-2xl font-black text-secondary">${mosca.Y_migrationTime}</span>
+          <div class="text-[10px] font-label text-on-surface-variant uppercase mt-1">Y: Migration Time (yrs)</div>
+        </div>
+        <div class="bg-surface-container-highest/50 p-4 rounded-xl text-center">
+          <span class="font-['JetBrains_Mono'] text-2xl font-black" style="color: ${urgColors[mosca.primaryUrgency]}">${mosca.X_shelfLife + mosca.Y_migrationTime}</span>
+          <div class="text-[10px] font-label text-on-surface-variant uppercase mt-1">X+Y Total Exposure</div>
+        </div>
+      </div>`;
+    Object.entries(mosca.scenarios).forEach(function([scenario, data]) {
+      const label = scenario.charAt(0).toUpperCase() + scenario.slice(1);
+      const barPct = Math.min(100, ((data.Z) / 20) * 100);
+      const exposurePct = Math.min(100, ((mosca.X_shelfLife + mosca.Y_migrationTime) / 20) * 100);
+      html += `
+        <div class="flex items-center gap-3">
+          <span class="text-[10px] font-label font-bold uppercase w-20 text-right">${label}</span>
+          <div class="flex-1 relative h-5 bg-surface-container-highest rounded-full overflow-hidden">
+            <div class="h-full rounded-full" style="width: ${exposurePct}%; background: ${data.atRisk ? urgColors.CRITICAL + '60' : urgColors.LOW + '40'}"></div>
+            <div class="absolute top-0 left-0 h-full border-r-2 border-dashed" style="width: ${barPct}%; border-color: ${urgColors[data.urgency]}"></div>
+            <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[9px] font-mono font-bold" style="color: ${urgColors[data.urgency]}">${data.urgency} (${data.collapseYear})</span>
+          </div>
+        </div>`;
+    });
+    html += `<p class="text-xs text-on-surface-variant/80 mt-4 italic leading-relaxed">${mosca.recommendation}</p>`;
+    moscaTL.innerHTML = html;
+  }
+
+  // ── Risk / Confidence / Metadata Panels ──
+  // riskAdj and confidence already declared above (line 268-269)
+
+  const riskPanel = document.getElementById('riskPanel');
+  const confPanel = document.getElementById('confidencePanel');
+  const metaPanel = document.getElementById('metadataPanel');
+
+  if (riskPanel && riskAdj) {
+    const isRisky = riskAdj.riskMultiplier > 1.0;
+    riskPanel.innerHTML = `
+      <div class="text-xs font-label uppercase tracking-wider text-on-surface-variant mb-3">Risk-Adjusted Score</div>
+      <div class="font-['JetBrains_Mono'] text-4xl font-black ${isRisky ? 'text-error' : 'text-primary'}">${riskAdj.adjustedScore.toFixed(1)}</div>
+      <div class="text-xs text-on-surface-variant mt-2">Raw: ${riskAdj.rawScore.toFixed(1)} × ${riskAdj.dampingFactor.toFixed(2)} damping</div>
+      <div class="text-[10px] font-mono mt-1 ${isRisky ? 'text-error/70' : 'text-primary/70'}">Risk Multiplier: ${riskAdj.riskMultiplier.toFixed(3)}</div>
+    `;
+  }
+  if (confPanel && confidence) {
+    const confColor = { HIGH: '#10B981', MEDIUM: '#F59E0B', LOW: '#F43F5E', INSUFFICIENT: '#666' };
+    confPanel.innerHTML = `
+      <div class="text-xs font-label uppercase tracking-wider text-on-surface-variant mb-3">Score Confidence</div>
+      <div class="font-['JetBrains_Mono'] text-4xl font-black" style="color: ${confColor[confidence.level]}">${confidence.confidenceScore}%</div>
+      <div class="text-xs text-on-surface-variant mt-2">${confidence.level} (±${confidence.errorMargin.toFixed(1)} margin)</div>
+      <div class="text-[10px] font-mono text-on-surface-variant/60 mt-1">${confidence.answered}/${confidence.total} questions answered</div>
+    `;
+  }
+  if (metaPanel && breakdown.metadata) {
+    metaPanel.innerHTML = `
+      <div class="text-xs font-label uppercase tracking-wider text-on-surface-variant mb-3">Scoring Methodology</div>
+      <div class="font-['JetBrains_Mono'] text-lg font-bold text-primary">Engine v${breakdown.metadata.engineVersion}</div>
+      <div class="text-[10px] text-on-surface-variant mt-2 space-y-0.5 text-left max-w-[200px] mx-auto">
+        <div>Strategy: ${breakdown.metadata.dimensionStrategy}</div>
+        <div>Aggregation: ${breakdown.metadata.overallAggregation}</div>
+        <div>${breakdown.metadata.timestamp.slice(0, 10)}</div>
+      </div>
+    `;
+  }
+
+  // ── Export Results (JSON) ──
+  window.exportResults = function() {
+    const report = {
+      generatedAt: new Date().toISOString(),
+      generator: 'QuantumGuard Assessment v2.0',
+      source: source,
+      organization: profile.orgName || 'Not specified',
+      overallScore: breakdown.overall,
+      maturityLevel: maturity.name,
+      riskAdjusted: riskAdj,
+      moscaTimeline: mosca,
+      confidence: confidence,
+      dimensions: {},
+      recommendations: Engine.getRecommendation(breakdown.overall, 'overall'),
+      progress: Engine.getProgress(answers, questions),
+      metadata: breakdown.metadata
+    };
+    QG.DIMENSIONS.forEach(dim => {
+      const d = breakdown.dimensions[dim.id];
+      report.dimensions[dim.id] = {
+        name: dim.name,
+        score: d.score,
+        maturity: Engine.getMaturityLevel(d.score).name,
+        practices: {}
+      };
+      QG.PRACTICES.filter(p => p.dimension === dim.id).forEach(p => {
+        report.dimensions[dim.id].practices[p.id] = {
+          name: p.name,
+          score: d.practices[p.id].score
+        };
+      });
+    });
+    if (typeof QGUtils !== 'undefined') {
+      QGUtils.exportJSON(report, 'quantumguard-assessment-' + new Date().toISOString().slice(0, 10) + '.json');
+    } else {
+      const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'quantumguard-assessment.json';
+      a.click(); URL.revokeObjectURL(url);
+    }
+  };
+
+  // ── Bind Export Buttons ──
+  const pdfBtn = document.getElementById('exportPdfBtn');
+  if (pdfBtn) pdfBtn.addEventListener('click', function() {
+    if (typeof QGUtils !== 'undefined') QGUtils.exportPDF('QuantumGuard Assessment Report — ' + new Date().toISOString().slice(0, 10));
+    else window.print();
+  });
+  const jsonBtn = document.getElementById('exportJsonBtn');
+  if (jsonBtn) jsonBtn.addEventListener('click', function() { window.exportResults(); });
+})();
+</script>
+<script src="ui-utils.js"></script>
+</body></html>
